@@ -1,4 +1,3 @@
-import React from 'react';
 import { Linkedin, Whatsapp } from './BrandIcons';
 
 const SocialFABs = () => {

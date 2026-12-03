@@ -45,8 +45,7 @@ const connectDB = async () => {
 
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
-    console.error(`Database Connection Error: ${error.message}`);
-    process.exit(1);
+    console.warn(`Database Connection Warning: ${error.message}. Running in JSON/email fallback mode.`);
   }
 };
 

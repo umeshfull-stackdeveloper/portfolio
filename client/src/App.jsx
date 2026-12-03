@@ -1,27 +1,93 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import About from './components/About';
+import Experience from './components/Experience';
+import Achievements from './components/Achievements';
+import CyberSecurity from './components/CyberSecurity';
 import Skills from './components/Skills';
+import CodingProfiles from './components/CodingProfiles';
 import Projects from './components/Projects';
+import ProjectDetails from './components/ProjectDetails';
+import Certifications from './components/Certifications';
+import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Admin from './components/Admin';
 import Footer from './components/Footer';
 import Particles from './components/Particles';
 import Chatbot from './components/Chatbot';
+import JavaBootLoader from './components/JavaBootLoader';
+import { motion } from 'framer-motion';
 
 function App() {
-  // Theme state - default to dark mode for premium feel
   const [darkMode, setDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
-    return savedTheme ? savedTheme === 'dark' : true;
+    if (savedTheme) {
+      return savedTheme === 'dark';
+    }
+    return true;
   });
 
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [isSplashing, setIsSplashing] = useState(true);
+  const [pathname, setPathname] = useState(() => window.location.pathname);
+  const [isSplashing, setIsSplashing] = useState(() => {
+    const p = window.location.pathname;
+    return p === '/' || p === '';
+  });
+  const [splashKey, setSplashKey] = useState(0);
   const [fadeOut, setFadeOut] = useState(false);
 
-  // Handle setting root class for dark mode variables
+  const isAdminRoute = pathname === '/admin';
+  const projectMatch = pathname.match(/^\/projects\/([^/]+)\/?$/);
+  const projectSlug = projectMatch ? decodeURIComponent(projectMatch[1]) : null;
+
+  const navigate = useCallback((to) => {
+    const [rawPath, hashPart] = to.split('#');
+    const nextPath = rawPath || '/';
+    window.history.pushState({}, '', to);
+    setPathname(nextPath);
+    setIsSplashing(false);
+
+    if (hashPart) {
+      setTimeout(() => {
+        const el = document.getElementById(hashPart);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleLocationChange = () => {
+      setPathname(window.location.pathname);
+      setIsSplashing(false);
+    };
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalScroll > 0) {
+        setScrollProgress((window.scrollY / totalScroll) * 100);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    window.__replayLoader = () => {
+      setFadeOut(false);
+      setSplashKey((k) => k + 1);
+      setIsSplashing(true);
+    };
+  }, []);
+
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
@@ -33,131 +99,74 @@ function App() {
     }
   }, [darkMode]);
 
-  // Track page scroll progress
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = (window.pageYOffset / totalHeight) * 100;
-        setScrollProgress(progress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Handle splash loading delay
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setFadeOut(true);
-      setTimeout(() => {
-        setIsSplashing(false);
-      }, 500); // matches transition speed
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Splash Screen component render
-  if (isSplashing) {
-    return (
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        backgroundColor: '#030712',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 999999,
-        opacity: fadeOut ? 0 : 1,
-        transition: 'opacity 0.5s ease-in-out'
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
-          <div style={{
-            fontSize: '3rem',
-            fontWeight: 800,
-            letterSpacing: '-1px',
-            color: '#ffffff',
-            fontFamily: 'sans-serif'
-          }}>
-            Portfolio<span style={{
-              background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
-            }}>.</span>
-          </div>
-          
-          <div style={{
-            width: '120px',
-            height: '4px',
-            backgroundColor: '#1f2937',
-            borderRadius: '2px',
-            overflow: 'hidden',
-            position: 'relative'
-          }}>
-            <div className="splash-bar" style={{
-              position: 'absolute',
-              height: '100%',
-              width: '50px',
-              background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
-              left: '-50px',
-              animation: 'splashLoad 1.5s infinite ease-in-out'
-            }}></div>
-          </div>
-        </div>
-        
-        <style>{`
-          @keyframes splashLoad {
-            0% { left: -50px; }
-            50% { left: 120px; }
-            100% { left: 120px; }
-          }
-        `}</style>
-      </div>
-    );
-  }
-
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
-      {/* Scroll Progress Bar */}
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        height: '4px',
-        width: `${scrollProgress}%`,
-        background: 'var(--accent-gradient)',
-        zIndex: 99999,
-        transition: 'width 0.1s ease-out'
-      }} />
+    <>
+      {isSplashing && (
+        <JavaBootLoader
+          key={splashKey}
+          onComplete={() => {
+            setFadeOut(true);
+            setTimeout(() => setIsSplashing(false), 560);
+          }}
+          fadeOut={fadeOut}
+        />
+      )}
 
-      {/* Dynamic Particle Background */}
-      <Particles darkMode={darkMode} />
+      {isAdminRoute ? (
+        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', backgroundColor: '#030712' }}>
+          <Admin />
+        </div>
+      ) : projectSlug ? (
+        <ProjectDetails
+          slug={projectSlug}
+          onNavigate={navigate}
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+        />
+      ) : (
+        <motion.div
+          initial={{ opacity: 0.7, scale: 0.985 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}
+        >
+          <div style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            height: '4px',
+            width: `${scrollProgress}%`,
+            background: 'var(--accent-gradient)',
+            zIndex: 99999,
+            transition: 'width 0.1s ease-out'
+          }} />
 
-      {/* Navigation */}
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+          <Particles darkMode={darkMode} />
+          <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
-      {/* Main Content Sections */}
-      <main style={{ flexGrow: 1, position: 'relative', zIndex: 1 }}>
-        <Home />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
-        <Admin />
-      </main>
+          <main style={{ flexGrow: 1, position: 'relative', zIndex: 1 }}>
+            <div className="blob-shape blob-1"></div>
+            <div className="blob-shape blob-2" style={{ top: '30%' }}></div>
+            <div className="blob-shape blob-1" style={{ top: '60%' }}></div>
 
-      {/* Floating Recruiter Chatbot Assistant */}
-      <Chatbot />
+            <Home />
+            <About />
+            <Experience />
+            <Achievements />
+            <CyberSecurity />
+            <Skills />
+            <CodingProfiles />
+            <Projects onNavigate={navigate} />
+            <Certifications />
+            <Resume />
+            <Contact />
+          </main>
 
-      {/* Footer */}
-      <Footer />
-    </div>
+          <Chatbot />
+          <Footer />
+        </motion.div>
+      )}
+    </>
   );
 }
 

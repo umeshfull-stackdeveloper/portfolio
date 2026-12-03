@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Send, MapPin, Mail, Phone, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Github, Linkedin } from './BrandIcons';
+import { motion, useReducedMotion } from 'framer-motion';
+import { PROFILE } from '../data/portfolioData';
 
 const Contact = () => {
-  const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, '');
+  const shouldReduceMotion = useReducedMotion();
+  const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, '') || '';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -93,7 +97,7 @@ const Contact = () => {
         setStatus({
           loading: false,
           success: true,
-          message: 'Thank you! Your message has been sent successfully. I will get back to you shortly.'
+          message: json.message || 'Thank you! Your message has been sent successfully. I will get back to you shortly.'
         });
         setFormData({ name: '', email: '', subject: '', message: '' });
         setErrors({});
@@ -108,104 +112,223 @@ const Contact = () => {
   return (
     <section id="contact" style={{ backgroundColor: 'var(--bg-primary)', transition: 'background-color var(--transition-normal)' }}>
       <div className="container">
+        <div className="about-badge-wrap">
+          <span className="about-cyber-badge">Get In Touch</span>
+        </div>
+
         <h2 className="section-title">Let’s Work Together</h2>
         <p className="section-subtitle">
-          Have a project idea, internship opportunity, or collaboration in mind? I’d love to connect and build something impactful together. I usually respond within 24 hours.
+          Have a project idea, internship opportunity, or collaboration in mind? I’d love to connect and build something impactful together.
         </p>
 
-        <div className="grid-2">
-          {/* Left Info Column */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            <h3 style={{ fontSize: '1.75rem', fontWeight: 700 }}>
-              Let's build something <span className="gradient-text">extraordinary</span> together.
+        <div className="grid-2" style={{ alignItems: 'start', gap: '2.5rem' }}>
+          {/* Left Column: Styled info cards */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-8% 0px' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: 'easeOut' }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+          >
+            <h3 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 1.9rem)', fontWeight: 700, lineHeight: 1.3, fontFamily: 'var(--font-display)' }}>
+              Let's build something <span className="gradient-text">impactful</span> together.
             </h3>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.7 }}>
-              Feel free to reach out via the contact form or using the details below. I try to reply to all inquiries within 24 hours.
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: 1.7, margin: 0 }}>
+              Feel free to reach out via the contact form or using the direct channels below. I aim to reply to all inquiries within 24 hours.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '1rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            {/* Quick Contacts grid */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', marginTop: '0.25rem' }}>
+              
+              {/* Email card */}
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="card"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1rem',
+                  padding: '1.1rem 1.35rem',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                }}
+              >
                 <div style={{
                   color: 'var(--accent)',
                   backgroundColor: 'rgba(var(--accent-rgb), 0.1)',
-                  padding: '0.75rem',
-                  borderRadius: '12px',
+                  border: '1px solid rgba(var(--accent-rgb), 0.24)',
+                  padding: '0.7rem',
+                  borderRadius: '11px',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
                 }}>
                   <Mail size={20} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Email Me</h4>
-                  <a href="mailto:dunnaumesh2006@gmail.com" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.95rem' }}>
-                    dunnaumesh2006@gmail.com
-                  </a>
+                  <h4 style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.6px', fontFamily: 'var(--font-mono)', margin: '0 0 2px' }}>Email</h4>
+                  <span style={{ fontSize: '0.98rem', fontWeight: 600 }}>{PROFILE.email}</span>
                 </div>
-              </div>
+              </a>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              {/* Phone card */}
+              <a
+                href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                className="card"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1rem',
+                  padding: '1.1rem 1.35rem',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                }}
+              >
                 <div style={{
                   color: 'var(--accent)',
                   backgroundColor: 'rgba(var(--accent-rgb), 0.1)',
-                  padding: '0.75rem',
-                  borderRadius: '12px',
+                  border: '1px solid rgba(var(--accent-rgb), 0.24)',
+                  padding: '0.7rem',
+                  borderRadius: '11px',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
                 }}>
                   <Phone size={20} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Call Me</h4>
-                  <a href="tel:+918143211258" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.95rem' }}>
-                    +91 8143211258
-                  </a>
+                  <h4 style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.6px', fontFamily: 'var(--font-mono)', margin: '0 0 2px' }}>Phone</h4>
+                  <span style={{ fontSize: '0.98rem', fontWeight: 600 }}>{PROFILE.phone}</span>
                 </div>
-              </div>
+              </a>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              {/* Location card */}
+              <div
+                className="card"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1rem',
+                  padding: '1.1rem 1.35rem',
+                }}
+              >
                 <div style={{
                   color: 'var(--accent)',
                   backgroundColor: 'rgba(var(--accent-rgb), 0.1)',
-                  padding: '0.75rem',
-                  borderRadius: '12px',
+                  border: '1px solid rgba(var(--accent-rgb), 0.24)',
+                  padding: '0.7rem',
+                  borderRadius: '11px',
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
                 }}>
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Location</h4>
-                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                    Palasa, Andhra Pradesh, India
-                  </span>
+                  <h4 style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.6px', fontFamily: 'var(--font-mono)', margin: '0 0 2px' }}>Location</h4>
+                  <span style={{ fontSize: '0.98rem', fontWeight: 600 }}>{PROFILE.location}</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Form Column */}
-          <div className="card">
+            {/* Direct Connects row */}
+            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginTop: '0.5rem' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                Direct Connect
+              </span>
+              <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--border-color)' }}></div>
+              <a
+                href={PROFILE.links.githubRepos}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Repositories"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  backgroundColor: 'var(--bg-tertiary)',
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transition: 'all var(--transition-fast)'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = 'var(--accent)';
+                  e.currentTarget.style.color = 'var(--accent)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = 'var(--border-color)';
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <Github size={20} />
+              </a>
+              <a
+                href={PROFILE.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  backgroundColor: 'var(--bg-tertiary)',
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transition: 'all var(--transition-fast)'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = 'var(--accent)';
+                  e.currentTarget.style.color = 'var(--accent)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = 'var(--border-color)';
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <Linkedin size={20} />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Clean elevated form card */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-8% 0px' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: 'easeOut' }}
+            className="card"
+            style={{ border: '1px solid var(--border-color)', backgroundColor: 'var(--card-bg)', padding: '2rem' }}
+          >
             {status.success === true && (
-              <div className="alert alert-success" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <CheckCircle size={18} />
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="alert alert-success"
+              >
+                <CheckCircle size={20} />
                 <span>{status.message}</span>
-              </div>
+              </motion.div>
             )}
 
             {status.success === false && (
-              <div className="alert alert-error" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <AlertTriangle size={18} />
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="alert alert-error"
+              >
+                <AlertTriangle size={20} />
                 <span>{status.message}</span>
-              </div>
+              </motion.div>
             )}
 
             <form onSubmit={handleSubmit} noValidate>
+              {/* Name */}
               <div className="form-group">
-                <label className="form-label" htmlFor="name">Your Name</label>
                 <input
                   type="text"
                   id="name"
@@ -214,14 +337,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   className={`form-input ${errors.name ? 'error' : ''}`}
-                  placeholder="Enter your name"
+                  placeholder=" "
                   disabled={status.loading}
                 />
-                {errors.name && <div className="form-error-msg">{errors.name}</div>}
+                <label className="floating-label" htmlFor="name">Your Name</label>
+                {errors.name && <div className="form-error-msg"><AlertTriangle size={12} /> {errors.name}</div>}
               </div>
 
+              {/* Email */}
               <div className="form-group">
-                <label className="form-label" htmlFor="email">Your Email</label>
                 <input
                   type="email"
                   id="email"
@@ -230,14 +354,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   className={`form-input ${errors.email ? 'error' : ''}`}
-                  placeholder="Enter your email"
+                  placeholder=" "
                   disabled={status.loading}
                 />
-                {errors.email && <div className="form-error-msg">{errors.email}</div>}
+                <label className="floating-label" htmlFor="email">Your Email Address</label>
+                {errors.email && <div className="form-error-msg"><AlertTriangle size={12} /> {errors.email}</div>}
               </div>
 
+              {/* Subject */}
               <div className="form-group">
-                <label className="form-label" htmlFor="subject">Subject</label>
                 <input
                   type="text"
                   id="subject"
@@ -246,14 +371,15 @@ const Contact = () => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   className={`form-input ${errors.subject ? 'error' : ''}`}
-                  placeholder="Project / Internship / Collaboration"
+                  placeholder=" "
                   disabled={status.loading}
                 />
-                {errors.subject && <div className="form-error-msg">{errors.subject}</div>}
+                <label className="floating-label" htmlFor="subject">Subject</label>
+                {errors.subject && <div className="form-error-msg"><AlertTriangle size={12} /> {errors.subject}</div>}
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="message">Message</label>
+              {/* Message */}
+              <div className="form-group" style={{ marginBottom: '1.5rem' }}>
                 <textarea
                   id="message"
                   name="message"
@@ -261,23 +387,25 @@ const Contact = () => {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   className={`form-input ${errors.message ? 'error' : ''}`}
-                  placeholder="Write your message here..."
-                  rows="5"
-                  style={{ resize: 'vertical' }}
+                  placeholder=" "
+                  rows="4"
+                  style={{ resize: 'vertical', minHeight: '100px' }}
                   disabled={status.loading}
                 ></textarea>
-                {errors.message && <div className="form-error-msg">{errors.message}</div>}
+                <label className="floating-label" htmlFor="message">Write your message here...</label>
+                {errors.message && <div className="form-error-msg"><AlertTriangle size={12} /> {errors.message}</div>}
               </div>
 
+              {/* Submit */}
               <button
                 type="submit"
                 className="btn btn-gradient"
-                style={{ width: '100%', marginTop: '0.5rem' }}
+                style={{ width: '100%', gap: '8px', padding: '0.9rem' }}
                 disabled={status.loading}
               >
                 {status.loading ? (
                   <>
-                    <span className="spinner"></span> Sending...
+                    <span className="spinner"></span> Sending Message...
                   </>
                 ) : (
                   <>
@@ -286,7 +414,7 @@ const Contact = () => {
                 )}
               </button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

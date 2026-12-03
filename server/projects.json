@@ -2,16 +2,18 @@
   {
     "_id": "proj-1",
     "title": "Personal Portfolio Website",
-    "description": "Designed and developed a responsive portfolio website to showcase my skills, projects, internships, certifications, and contact information. Implemented a modern UI with smooth navigation and mobile-friendly design.",
+    "description": "Designed and developed a responsive full-stack portfolio website to showcase skills, projects, internships, certifications, and contact workflows with React.js, Node.js, Express.js, and MongoDB.",
     "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
     "technologies": [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
       "HTML5",
-      "CSS3",
-      "JavaScript",
-      "React.js"
+      "CSS3"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "https://github.com/umeshfull-stackdeveloper/portfolio",
+    "liveLink": "https://portfolio-umesh1.vercel.app",
     "featured": true,
     "createdAt": "2026-06-11T00:00:00.000Z",
     "updatedAt": "2026-06-11T00:00:00.000Z"
@@ -19,15 +21,15 @@
   {
     "_id": "proj-2",
     "title": "Student Management System",
-    "description": "Built a full-stack application to manage student records, including adding, updating, deleting, and searching student information with database integration.",
+    "description": "Built a full-stack database-driven application to manage student records, supporting adding, updating, deleting, and searching student information with MySQL and JDBC.",
     "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
     "technologies": [
       "Java",
       "MySQL",
       "JDBC"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": true,
     "createdAt": "2026-06-11T00:01:00.000Z",
     "updatedAt": "2026-06-11T00:01:00.000Z"
@@ -43,8 +45,8 @@
       "Express.js",
       "MongoDB"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "https://github.com/umeshfull-stackdeveloper/task-management-system",
+    "liveLink": "https://task-management-system-umesh1.vercel.app",
     "featured": false,
     "createdAt": "2026-06-11T00:02:00.000Z",
     "updatedAt": "2026-06-11T00:02:00.000Z"
@@ -52,7 +54,7 @@
   {
     "_id": "proj-4",
     "title": "Weather Information App",
-    "description": "Created a web application that fetches real-time weather data using APIs and displays weather conditions in a clean and user-friendly interface.",
+    "description": "Created a web application that fetches real-time weather data using REST APIs and displays weather conditions in a clean and user-friendly interface.",
     "image": "https://images.unsplash.com/photo-1592210454359-9043f067919b?auto=format&fit=crop&w=800&q=80",
     "technologies": [
       "JavaScript",
@@ -60,8 +62,8 @@
       "HTML5",
       "CSS3"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:03:00.000Z",
     "updatedAt": "2026-06-11T00:03:00.000Z"
@@ -77,8 +79,8 @@
       "Express.js",
       "MongoDB"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": true,
     "createdAt": "2026-06-11T00:04:00.000Z",
     "updatedAt": "2026-06-11T06:37:19.177Z"
@@ -93,8 +95,8 @@
       "MySQL",
       "JDBC"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:05:00.000Z",
     "updatedAt": "2026-06-11T00:05:00.000Z"
@@ -108,8 +110,8 @@
       "Java",
       "MySQL"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:06:00.000Z",
     "updatedAt": "2026-06-11T00:06:00.000Z"
@@ -124,8 +126,8 @@
       "Node.js",
       "MongoDB"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:07:00.000Z",
     "updatedAt": "2026-06-11T00:07:00.000Z"
@@ -141,8 +143,8 @@
       "Express.js",
       "MongoDB"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:08:00.000Z",
     "updatedAt": "2026-06-11T00:08:00.000Z"
@@ -157,8 +159,8 @@
       "HTML5",
       "CSS3"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:09:00.000Z",
     "updatedAt": "2026-06-11T00:09:00.000Z"
@@ -173,8 +175,8 @@
       "Express.js",
       "MongoDB"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:10:00.000Z",
     "updatedAt": "2026-06-11T00:10:00.000Z"
@@ -189,8 +191,8 @@
       "MySQL",
       "JDBC"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:11:00.000Z",
     "updatedAt": "2026-06-11T00:11:00.000Z"
@@ -206,8 +208,8 @@
       "Socket.io",
       "MongoDB"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:12:00.000Z",
     "updatedAt": "2026-06-11T00:12:00.000Z"
@@ -222,8 +224,8 @@
       "REST API",
       "JavaScript"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:13:00.000Z",
     "updatedAt": "2026-06-11T00:13:00.000Z"
@@ -237,8 +239,8 @@
       "Java",
       "MySQL"
     ],
-    "githubLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
-    "liveLink": "https://github.com/umeshfull-stackdeveloper?tab=repositories",
+    "githubLink": "",
+    "liveLink": "",
     "featured": false,
     "createdAt": "2026-06-11T00:14:00.000Z",
     "updatedAt": "2026-06-11T00:14:00.000Z"
