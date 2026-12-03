@@ -1,4 +1,3 @@
-```javascript
 require('dotenv').config();
 
 const express = require('express');
@@ -79,4 +78,3 @@ process.on('unhandledRejection', (err) => {
   console.error('Unhandled Rejection Error:', err.message);
   server.close(() => process.exit(1));
 });
-```
