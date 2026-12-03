@@ -15,7 +15,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Security & utility middleware
+// Security middleware
 app.use(helmet());
 
 app.use(cors({
@@ -40,12 +40,12 @@ const connectDB = async () => {
       throw new Error('MONGO_URI is missing in environment variables');
     }
 
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
+    await mongoose.connect(process.env.MONGO_URI, {
       serverSelectionTimeoutMS: 10000,
       family: 4
     });
 
-console.log('MongoDB Connected successfully');
+    console.log('MongoDB Connected successfully');
   } catch (error) {
     console.error('Database connection failed:', error.message);
   }
@@ -71,7 +71,9 @@ app.use(errorHandler);
 
 // Start server
 const server = app.listen(PORT, () => {
-console.log(`Server running in ${ process.env.NODE_ENV || 'development' } mode on port ${ PORT } `);
+  console.log('Server running in ' + (process.env.NODE_ENV || 'development') + ' mode on port ' + PORT);
+});
+
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
   console.error('Unhandled Rejection Error:', err.message);
